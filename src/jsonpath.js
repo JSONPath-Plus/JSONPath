@@ -321,7 +321,7 @@ class JSONPathClass {
 
         this._hasParentSelector = false;
 
-        this.json = opts.json || obj;
+        this.json = Object.hasOwn(opts, 'json') ? opts.json : obj;
         this.path = opts.path || expr;
         this.resultType = opts.resultType || 'value';
         this.flatten = Object.hasOwn(opts, 'flatten') && opts.flatten;
@@ -467,7 +467,7 @@ class JSONPathClass {
                 : currParentProperty;
             expr = exprObj.path;
         } else {
-            json ||= this.json;
+            json = json === undefined ? this.json : json;
             expr ||= this.path;
         }
         currParent ||= null;
@@ -476,7 +476,7 @@ class JSONPathClass {
         if (Array.isArray(expr)) {
             expr = JSONPath.toPathString(expr);
         }
-        if (!json || (!expr && expr !== '')) {
+        if (json === undefined || (!expr && expr !== '')) {
             return undefined;
         }
 
