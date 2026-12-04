@@ -29,7 +29,7 @@ describe('JSONPath - At and Dollar sign', function () {
     it('test undefined, null', () => {
         assertChai.isNull(jsonpathFn({json: {a: null}, path: '$.a', wrap: false}));
         assertChai.isUndefined(jsonpathFn({json: undefined, path: 'foo'}));
-        assertChai.isUndefined(jsonpathFn({json: null, path: 'foo'}));
+        assertChai.deepEqual(jsonpathFn({json: null, path: 'foo'}), []);
         assertChai.isUndefined(jsonpathFn({json: {}, path: 'foo'})[0]);
         assertChai.isUndefined(jsonpathFn({json: {a: 'b'}, path: 'foo'})[0]);
         assertChai.isUndefined(jsonpathFn({json: {a: 'b'}, path: 'foo'})[100]);
