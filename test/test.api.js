@@ -57,6 +57,21 @@ describe('JSONPath - API', function () {
         assert.deepEqual(result, expected);
     });
 
+    it('should select falsy JSON roots', () => {
+        for (const value of [false, 0, '', null]) {
+            assert.deepEqual(jsonpath({path: '$', json: value}), [value]);
+            assert.deepEqual(jsonpath({path: '$', json: value, wrap: false}), value);
+            assert.deepEqual(jsonpath('$', value), [value]);
+
+            const jp = jsonpath({path: '$', json: value, autostart: false});
+            assert.deepEqual(jp.evaluate(), [value]);
+
+            const withDefault = jsonpath({json: true, autostart: false});
+            assert.deepEqual(withDefault.evaluate('$', value), [value]);
+            assert.deepEqual(withDefault.evaluate({path: '$', json: value}), [value]);
+        }
+    });
+
     it('should test defaults on manual `evaluate` with `autostart: false`', () => {
         const books = json.store.book;
         const expected = [books[0].author, books[1].author, books[2].author, books[3].author];
