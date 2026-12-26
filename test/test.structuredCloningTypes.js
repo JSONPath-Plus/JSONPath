@@ -145,6 +145,40 @@ describe('JSONPath - structuredCloningTypes', function () {
         assert.deepEqual(result, expected);
     });
 
+    it('error type operators handle null, undefined, and null-prototype values', () => {
+        const errorCases = [
+            ['EvalError', new EvalError('eval')],
+            ['RangeError', new RangeError('range')],
+            ['ReferenceError', new ReferenceError('ref')],
+            ['SyntaxError', new SyntaxError('syntax')],
+            ['TypeError', new TypeError('type')],
+            ['URIError', new URIError('uri')],
+            ['AggregateError', new AggregateError([new Error('a')], 'agg')]
+        ];
+        const nullProto = Object.create(null);
+        const nonFnCtor = Object.create({constructor: null});
+        errorCases.forEach(([name, errObj]) => {
+            const jsonMixed = {
+                nested: {
+                    a: errObj,
+                    b: null,
+                    c: undefined,
+                    d: nullProto,
+                    e: nonFnCtor,
+                    f: 7,
+                    g: new Error('plain')
+                }
+            };
+            const result = jsonpath({
+                json: jsonMixed,
+                path: '$..*@' + name + '()',
+                flatten: true,
+                customTypes: structuredCloningTypes
+            });
+            assert.deepEqual(result, [errObj]);
+        });
+    });
+
     it('structured cloning @Infinity()', () => {
         const jsonMixed = {
             nested: {
