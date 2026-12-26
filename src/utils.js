@@ -10,9 +10,14 @@ export const toStringTag = (val) => {
  * @param {unknown} b
  */
 export const hasConstructor = (a, b) => {
-    return Function.prototype.toString.call(
-        Object.getPrototypeOf(a).constructor
-    ) === Function.prototype.toString.call(
-        b
-    );
+    if (a === null || a === undefined) {
+        return false;
+    }
+    const proto = Object.getPrototypeOf(a);
+    return Boolean(proto && typeof proto.constructor === 'function') &&
+        Function.prototype.toString.call(
+            proto.constructor
+        ) === Function.prototype.toString.call(
+            b
+        );
 };
