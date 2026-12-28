@@ -1,5 +1,9 @@
 # CHANGES for jsonpath-plus
 
+## 11.3.1
+
+- fix: guard `hasConstructor` against nullish and null-prototype values
+
 ## 11.3.0
 
 - feat(slice): support negative steps like `[::-1]` (@simonkundrik)
