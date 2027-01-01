@@ -41,4 +41,13 @@ describe('JSONPath - Performance', function () {
         jsonpath({json, path: '$.results[*].groups[*].items[42]'});
         assert.strictEqual((Date.now() - start) < expectedDuration, true);
     });
+
+    it('flattens many arrays in linear time', () => {
+        const rows = Array.from({length: 100000}, (_, i) => ({ids: [i, -i]}));
+        const expected = rows.flatMap(({ids}) => ids);
+        const start = Date.now();
+        const result = jsonpath({json: rows, path: '$[*].ids', flatten: true});
+        assert.strictEqual((Date.now() - start) < 2500, true);
+        assert.deepEqual(result, expected);
+    });
 });
