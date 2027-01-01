@@ -516,7 +516,11 @@ class JSONPathClass {
             (rslt, ea) => {
                 const valOrPath = this._getPreferredOutput(ea);
                 if (flatten && Array.isArray(valOrPath)) {
-                    rslt = rslt.concat(valOrPath);
+                    // `concat` would copy all earlier results each time, and
+                    //  `push(...valOrPath)` can exceed the argument limit
+                    for (const item of valOrPath) {
+                        rslt.push(item);
+                    }
                 } else {
                     rslt.push(valOrPath);
                 }
